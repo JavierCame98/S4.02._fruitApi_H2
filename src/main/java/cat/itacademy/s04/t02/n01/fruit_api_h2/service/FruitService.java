@@ -31,11 +31,20 @@ public class FruitService {
     @Transactional
     public FruitDto updateFruit (Long id, FruitDto fruitDto){
         Fruit fruit = fruitRepository.findById(id)
-                .orElseThrow(() -> new FruitNotFoundException("Cannot delete, ID not found: " + id));
+                .orElseThrow(() -> new FruitNotFoundException("Cannot update, ID not found: " + id));
 
         fruit.setName(fruitDto.name());
         fruit.setWeightKg(fruitDto.weightKg());
 
         return FruitMapper.toDto(fruitRepository.save(fruit));
+    }
+
+    @Transactional
+    public void delete (Long id){
+        if(!fruitRepository.existsById(id)){
+            throw new FruitNotFoundException("Cannot delete, ID not found: " + id);
+        }
+
+        fruitRepository.deleteById(id);
     }
 }

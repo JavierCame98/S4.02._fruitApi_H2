@@ -9,6 +9,8 @@ import cat.itacademy.s04.t02.n01.fruit_api_h2.repository.FruitRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 public class FruitService {
 
@@ -40,11 +42,26 @@ public class FruitService {
     }
 
     @Transactional
-    public void delete (Long id){
+    public void deleteFruit (Long id){
         if(!fruitRepository.existsById(id)){
             throw new FruitNotFoundException("Cannot delete, ID not found: " + id);
         }
 
         fruitRepository.deleteById(id);
     }
+
+    @Transactional
+    public List<FruitDto> getAll(){
+        return fruitRepository.findAll().stream()
+                .map(FruitMapper::toDto)
+                .toList();
+    }
+
+    @Transactional
+    public FruitDto getById (Long id){
+        return fruitRepository.findById(id)
+                .map(FruitMapper::toDto)
+                .orElseThrow(() -> new FruitNotFoundException("Not found ID: " + id));
+    }
+
 }

@@ -18,6 +18,6 @@ public class FruitMapper {
     public static FruitDto toDto (Fruit fruit){
         if(fruit == null) return null;
 
-        return new FruitDto(fruit.getName(), fruit.getWeightKg());
+        return new FruitDto(fruit.getId(),fruit.getName(), fruit.getWeightKg());
     }
 }

@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import java.util.List;
 
 @RestController
 @RequestMapping("/fruits")
@@ -43,5 +44,16 @@ public class FruitController {
     public ResponseEntity<Void> delete (@PathVariable Long id){
         fruitService.deleteFruit(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/getAll")
+    public ResponseEntity<List<FruitDto>> getAll (){
+        List<FruitDto> fruits = fruitService.getAll();
+        return ResponseEntity.ok(fruits);
+    }
+
+    @GetMapping("/getOne/{id}")
+    public ResponseEntity<FruitDto> getById (@PathVariable Long id){
+        return ResponseEntity.ok(fruitService.getById(id));
     }
 }

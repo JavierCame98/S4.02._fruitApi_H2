@@ -1,14 +1,12 @@
 package cat.itacademy.s04.t02.n01.fruit_api_h2.controller;
 
+import cat.itacademy.s04.t02.n01.fruit_api_h2.model.Fruit;
 import cat.itacademy.s04.t02.n01.fruit_api_h2.model.FruitDto;
 import cat.itacademy.s04.t02.n01.fruit_api_h2.repository.FruitRepository;
 import cat.itacademy.s04.t02.n01.fruit_api_h2.service.FruitService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
@@ -34,5 +32,16 @@ public class FruitController {
                 .toUri();
 
         return ResponseEntity.created(location).body(createdFruit);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<FruitDto> update (@PathVariable Long id, @Valid @RequestBody FruitDto fruitDto){
+        return ResponseEntity.ok(fruitService.updateFruit(id, fruitDto));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete (@PathVariable Long id){
+        fruitService.deleteFruit(id);
+        return ResponseEntity.noContent().build();
     }
 }

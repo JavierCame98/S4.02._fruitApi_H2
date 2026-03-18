@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface FruitRepository extends JpaRepository <Fruit, Long> {
+    boolean existsByName(String name);
 }

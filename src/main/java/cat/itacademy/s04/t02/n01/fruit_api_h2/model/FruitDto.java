@@ -6,6 +6,8 @@ import jakarta.validation.constraints.Positive;
 
 public record FruitDto (
 
+        Long id,
+
         @NotBlank(message = "Name is required")
         String name,
 
